@@ -1,4 +1,4 @@
-# Classification d'images multi-classes : ce que coûte vraiment un CNN entraîné de zéro
+# Classification d'images multi-classes : ce que coûte vraiment un CNN entraîné from scratch
 
 Classification de 90 espèces animales à partir de photographies, avec une question posée dès le départ : sur un jeu de données de cette taille, est-ce que construire un réseau convolutif de zéro peut rivaliser avec un modèle pré-entraîné ?
 
@@ -18,7 +18,7 @@ Dans cette configuration, l'intuition courante consiste à ajouter de la régula
 
 | | |
 |---|---|
-| Source | Animal Image Dataset — 90 Different Animals (Kaggle, `iamsouravbanerjee`) |
+| Source | Animal Image Dataset - 90 Different Animals (Kaggle, `iamsouravbanerjee`) |
 | Classes | 90 espèces |
 | Répartition | 80 % entraînement / 20 % validation, `seed = 123` |
 | Volume | 135 lots d'entraînement, 34 lots de validation (taille de lot 32) |
@@ -30,7 +30,7 @@ Le pipeline `tf.data` applique `shuffle → cache → prefetch` avec `AUTOTUNE`,
 
 ## Les trois modèles
 
-### V1 — CNN entraîné de zéro, sans augmentation
+### V1 - CNN from scratch
 
 Quatre blocs convolutifs (32/64, 128/128, 256/256, 512/512), chacun terminé par un `MaxPooling`. Trois choix méritent d'être explicités :
 
@@ -42,13 +42,13 @@ Trois rappels encadrent l'entraînement : arrêt anticipé sur `val_accuracy` av
 
 Total : 5 092 762 paramètres, dont 5 087 962 entraînables.
 
-### V2 — Le même réseau, avec augmentation de données
+### V2 - Le même réseau, avec augmentation de données
 
-Architecture identique au bit près, à laquelle s'ajoute en tête un bloc d'augmentation : retournement horizontal, rotation, zoom, translation, luminosité et contraste aléatoires. L'augmentation est intégrée au modèle plutôt qu'au pipeline de données, ce qui la désactive automatiquement en inférence sans code conditionnel.
+Architecture identique au bit près, à laquelle s'ajoute en tête un bloc d'augmentation : retournement horizontal, rotation, zoom, translation, luminosité et contraste aléatoires. 
 
 Isoler une seule variable entre V1 et V2 est ce qui rend la comparaison interprétable : l'écart observé ne peut venir que de l'augmentation.
 
-### V3 — MobileNetV2 en transfer learning
+### V3 - MobileNetV2 en transfer learning
 
 MobileNetV2 pré-entraîné sur ImageNet, tête de classification retirée, poids gelés. Une tête dense personnalisée est greffée dessus (512 → 256 → 90) avec normalisation et dropout.
 
@@ -90,7 +90,7 @@ Mais elle l'a fait en rendant la tâche d'entraînement plus difficile, et avec 
 
 ## Au-delà de l'exactitude
 
-L'exactitude seule ne dit pas où un modèle se trompe ni pourquoi. Cinq analyses complémentaires sont conduites sur les trois modèles.
+L'exactitude seule ne dit pas où un modèle se trompe ni pourquoi c'est pourquoi nous avons éffectué cinq analyses complémentaires  sur les trois modèles:
 
 **Precision, rappel et F1, en macro et en pondéré.** L'écart entre les deux moyennes révèle si les erreurs se concentrent sur les classes peu représentées. La proximité des deux valeurs pour MobileNetV2 (0,8621 et 0,8680) indique une performance homogène entre espèces, sans classe sacrifiée.
 
@@ -114,9 +114,9 @@ Ces limites sont réelles et connues. Elles sont listées ici plutôt qu'omises.
 - **Un seul modèle pré-entraîné testé.** EfficientNet et ResNet n'ont pas été comparés à MobileNetV2.
 - **Une seule graine.** Les écarts constatés ne sont pas accompagnés d'un intervalle de confiance obtenu par répétition.
 
-## Suites possibles
+## Perspectives
 
-Fine-tuning progressif de MobileNetV2. Comparaison avec EfficientNetB0. Répétition sur trois graines pour borner la variabilité. Ajout d'un jeu de test indépendant.
+Fine-tuning progressif de MobileNetV2, comparaison avec EfficientNetB0, répétition sur trois graines pour borner la variabilité, ajout d'un jeu de test indépendant.
 
 ## Reproduire
 
@@ -129,6 +129,10 @@ Le notebook a été exécuté sur Kaggle avec accélération GPU. Les chemins po
 
 Les trois modèles sont exportés au format `.keras` avec la liste des classes en `class_names.json`, prêts pour une application de démonstration.
 
+Si ce README vous a aidé ou si vous avez des questions, n’hésitez pas à nous contacter (ou à laisser une ⭐ sur le dépôt, ça fait toujours plaisir).
+
 ## Auteur
 
-Steve Nintedem — [LinkedIn](#) — [GitHub](https://github.com/nysl2022)
+Steve Nintedem — [LinkedIn](https://www.linkedin.com/in/steve-nintedem-7029a7293) — [GitHub](https://github.com/nysl2022)
+
+Cédric Moune — [GitHub](https://github.com/mouneced157-ai)
