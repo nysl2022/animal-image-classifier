@@ -133,6 +133,6 @@ Si ce README vous a aidé ou si vous avez des questions, n’hésitez pas à nou
 
 ## Auteur
 
-Steve Nintedem — [LinkedIn](https://www.linkedin.com/in/steve-nintedem-7029a7293) — [GitHub](https://github.com/nysl2022)
+Steve Nintedem - [LinkedIn](https://www.linkedin.com/in/steve-nintedem-7029a7293) - [GitHub](https://github.com/nysl2022)
 
-Cédric Moune — [GitHub](https://github.com/mouneced157-ai)
+Cédric Moune - [GitHub](https://github.com/mouneced157-ai)
